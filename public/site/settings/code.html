@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Ledgerly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6FEB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EFF6FF',
+        'on-primary-soft': '#175CD3',
+        'accent': '#12B76A',
+        'on-accent': '#373737',
+        'accent-soft': '#ECFDF3',
+        'on-accent-soft': '#027A48',
+        'warning': '#F79009',
+        'on-warning': '#101828',
+        'warning-soft': '#FFFAEB',
+        'on-warning-soft': '#B54708',
+        'danger': '#F04438',
+        'on-danger': '#101828',
+        'danger-soft': '#FEF3F2',
+        'on-danger-soft': '#B42318',
+        'background': '#F5F7FA',
+        'on-background': '#101828',
+        'surface': '#FFFFFF',
+        'on-surface': '#101828',
+        'surface-subtle': '#F9FAFB',
+        'on-surface-subtle': '#475467',
+        'surface-muted': '#F2F4F7',
+        'on-surface-muted': '#344054',
+        'on-surface-secondary': '#475467',
+        'on-surface-tertiary': '#667085',
+        'outline': '#E4E7EC',
+        'outline-strong': '#D0D5DD',
+        'neutral-50': '#F9FAFB',
+        'neutral-100': '#F2F4F7',
+        'neutral-200': '#E4E7EC',
+        'neutral-300': '#D0D5DD',
+        'neutral-500': '#667085',
+        'neutral-600': '#475467',
+        'neutral-700': '#344054',
+        'neutral-900': '#101828',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="w-[72px] shrink-0 bg-surface border-r border-outline min-h-[1024px] flex flex-col items-center justify-between py-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-6 w-full">
+        <a href="../dashboard/Dashboard.html" aria-label="Ledgerly Home" class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 4v16h10"></path>
+            <path d="M12 4v11h5"></path>
+          </svg>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col items-center gap-1.5 w-full px-1.5">
+          <a href="../dashboard/Dashboard.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+          <a href="../customers/Customers.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Clients</span>
+          </a>
+          <a href="../deals-pipeline/DealsPipeline.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Deals</span>
+          </a>
+          <a href="../notes-activity/NotesActivity.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Activity</span>
+          </a>
+          <a href="../invoices/Invoices.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Invoices</span>
+          </a>
+          <a href="../quotes/Quotes.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">request_quote</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Quotes</span>
+          </a>
+          <a href="../reports/Reports.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="w-full px-1.5">
+        <a href="../settings/Settings.html" aria-current="page" class="w-full py-2 rounded bg-primary-soft text-on-primary-soft flex flex-col items-center gap-1 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="h-16 bg-surface border-b border-outline px-6 flex items-center justify-between gap-4 shrink-0">
+        <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-80">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-tertiary absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search customers, deals, invoices..." aria-label="Global search" class="w-full pl-9 pr-3 py-2 rounded bg-surface-subtle border border-outline text-body-md text-on-surface placeholder:text-on-surface-tertiary focus:bg-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+        </label>
+
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-secondary hover:bg-surface-muted hover:text-on-surface">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            </button>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-danger"></span>
+          </div>
+          <div class="h-6 w-px bg-outline" aria-hidden="true"></div>
+          <div class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOxVcbG9GXcpYH3XzLc6qfSm7ea8aFrZUhIYz2GeerSZwjcaumKAmiEruli2T8MQzIMboKDAhqwLjmwDVHHbQQRTQUPZwG-ae_bQ0d8cd_uNB8-3nBni-3HVET6iha49o9DCwxsmO79_VSjFus5ilpdy-NmHQ0CfdAPkY8Fz4GbCdS3-UUo_yaLzty0i39lIJetiseVY3P-OauepR271eTpUgYC6HboywkDQa8cSF-WOYng_-f" alt="Sophie Bennett" class="w-8 h-8 rounded-full object-cover border border-outline">
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Sophie Bennett</span>
+              <span data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Harbourside Studio</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-6 max-w-[1040px] w-full mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Settings</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-secondary">Manage brand identity, Australian GST defaults, payment providers, and team roles</p>
+          </div>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-primary-soft">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Save changes</span>
+          </button>
+        </div>
+
+        <!-- Brand Settings -->
+        <section class="bg-surface border border-outline rounded p-6 flex flex-col gap-5">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Brand &amp; business profile</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Trading name</span>
+              <input type="text" value="Harbourside Studio Pty Ltd" class="px-3 py-2 rounded bg-surface border border-outline-strong text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Australian Business Number (ABN)</span>
+              <input type="text" value="48 612 904 318" class="px-3 py-2 rounded bg-surface border border-outline-strong text-body-md text-on-surface tabular-nums">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Brand accent colour</span>
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded bg-primary border border-outline shrink-0"></span>
+                <input type="text" value="#1F6FEB" class="w-full px-3 py-2 rounded bg-surface border border-outline-strong text-body-md text-on-surface tabular-nums">
+              </div>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Invoice prefix</span>
+              <input type="text" value="INV-" class="px-3 py-2 rounded bg-surface border border-outline-strong text-body-md text-on-surface">
+            </label>
+          </div>
+        </section>
+
+        <!-- Tax & Currency -->
+        <section class="bg-surface border border-outline rounded p-6 flex flex-col gap-5">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tax rates &amp; currency</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Default currency</span>
+              <select class="px-3 py-2 rounded bg-surface border border-outline-strong text-body-md text-on-surface">
+                <option selected>AUD — Australian Dollar ($)</option>
+                <option>NZD — New Zealand Dollar ($)</option>
+                <option>USD — US Dollar ($)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Default tax rate</span>
+              <select class="px-3 py-2 rounded bg-surface border border-outline-strong text-body-md text-on-surface">
+                <option selected>GST (10%)</option>
+                <option>GST Free (0%)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Default payment terms</span>
+              <select class="px-3 py-2 rounded bg-surface border border-outline-strong text-body-md text-on-surface">
+                <option selected>Net 14 days</option>
+                <option>Net 7 days</option>
+                <option>Net 30 days</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- Payment Provider Connection -->
+        <section class="bg-surface border border-outline rounded p-6 flex flex-col gap-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Payment providers</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="border border-outline rounded p-4 flex items-center justify-between gap-3">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Stripe Australia</p>
+                <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Cards, Apple Pay &amp; BECs Direct Debit</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">Connected</span>
+            </div>
+
+            <div class="border border-outline rounded p-4 flex items-center justify-between gap-3">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">BPAY Biller</p>
+                <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Include BPAY reference on tax invoices</p>
+              </div>
+              <button type="button" class="px-3 py-1.5 rounded bg-surface border border-outline-strong font-label text-label-sm text-on-surface hover:bg-surface-subtle">Connect</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Team Members & Roles -->
+        <section class="bg-surface border border-outline rounded p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Team members</h2>
+              <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">3 active seats</p>
+            </div>
+            <button type="button" class="px-3 py-1.5 rounded bg-surface border border-outline-strong font-label text-label-sm text-on-surface hover:bg-surface-subtle">+ Invite member</button>
+          </div>
+
+          <div class="border border-outline rounded overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline">
+                <tr class="h-10">
+                  <th class="px-4 py-2 font-label text-label-sm text-on-surface-secondary">Member</th>
+                  <th class="px-4 py-2 font-label text-label-sm text-on-surface-secondary">Email</th>
+                  <th class="px-4 py-2 font-label text-label-sm text-on-surface-secondary">Role</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr class="h-10">
+                  <td class="px-4 py-2.5 flex items-center gap-2.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOxVcbG9GXcpYH3XzLc6qfSm7ea8aFrZUhIYz2GeerSZwjcaumKAmiEruli2T8MQzIMboKDAhqwLjmwDVHHbQQRTQUPZwG-ae_bQ0d8cd_uNB8-3nBni-3HVET6iha49o9DCwxsmO79_VSjFus5ilpdy-NmHQ0CfdAPkY8Fz4GbCdS3-UUo_yaLzty0i39lIJetiseVY3P-OauepR271eTpUgYC6HboywkDQa8cSF-WOYng_-f" alt="Sophie Bennett" class="w-6 h-6 rounded-full object-cover border border-outline">
+                    <span class="font-title text-title-md text-on-surface">Sophie Bennett</span>
+                  </td>
+                  <td class="px-4 py-2.5 text-body-md text-on-surface-secondary">sophie@harboursidestudio.com.au</td>
+                  <td class="px-4 py-2.5"><span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">Owner</span></td>
+                </tr>
+                <tr class="h-10">
+                  <td class="px-4 py-2.5 flex items-center gap-2.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkLQBTqpLYzybgaw-ZN6ndl_0BYFoVKfdBVv8mLBf_Jp-32a69XOWub7QlhWG5CDrixGyacn1PPN3LBzt-Uv8eDz9FBAsrrRqcWWaZ6-_1P-dlZQwFxZwqz8KVNGpXdAHTIta-1vqdkVp1akJWokmhZ3XefuNhyZ7lcXr9y4RqgvAttA-r6XxyccSgO3Utf53WYe1StTCPd0AwsEwvIUtFbGkaHq64FWbe3tQEJtYU9rQobtC9HNY4" alt="Hannah Reid" class="w-6 h-6 rounded-full object-cover border border-outline">
+                    <span class="font-title text-title-md text-on-surface">Hannah Reid</span>
+                  </td>
+                  <td class="px-4 py-2.5 text-body-md text-on-surface-secondary">hannah@harboursidestudio.com.au</td>
+                  <td class="px-4 py-2.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-muted text-on-surface-muted font-label text-label-sm">Account Manager</span></td>
+                </tr>
+                <tr class="h-10">
+                  <td class="px-4 py-2.5 flex items-center gap-2.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_Q8gNJddYS02Crx610Zlk5_TuR_jH34D1_Bc-kFvYB5BEq6HG8LSADKTszn_XiE4ktzesqjn9mlZW7LNtNUUy5naALEerP-Bxd5l4BFcnPEhplEQjrdIhQqEJkX2lmu3U1wb7Pyq_kbGv99wmm8JuASNRpQstDBnjnGnq6NHCKt-B3DkSZltbEoQmS5HjOfWqqjKRWSr8M-c9-6vxPTwFPvQAhY5tApx3IE-02WvxCOmelQUk" alt="Liam O&#39;Connor" class="w-6 h-6 rounded-full object-cover border border-outline">
+                    <span class="font-title text-title-md text-on-surface">Liam O&#39;Connor</span>
+                  </td>
+                  <td class="px-4 py-2.5 text-body-md text-on-surface-secondary">liam@harboursidestudio.com.au</td>
+                  <td class="px-4 py-2.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-muted text-on-surface-muted font-label text-label-sm">Finance</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

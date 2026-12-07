@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — Ledgerly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6FEB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EFF6FF',
+        'on-primary-soft': '#175CD3',
+        'accent': '#12B76A',
+        'on-accent': '#373737',
+        'accent-soft': '#ECFDF3',
+        'on-accent-soft': '#027A48',
+        'warning': '#F79009',
+        'on-warning': '#101828',
+        'warning-soft': '#FFFAEB',
+        'on-warning-soft': '#B54708',
+        'danger': '#F04438',
+        'on-danger': '#101828',
+        'danger-soft': '#FEF3F2',
+        'on-danger-soft': '#B42318',
+        'background': '#F5F7FA',
+        'on-background': '#101828',
+        'surface': '#FFFFFF',
+        'on-surface': '#101828',
+        'surface-subtle': '#F9FAFB',
+        'on-surface-subtle': '#475467',
+        'surface-muted': '#F2F4F7',
+        'on-surface-muted': '#344054',
+        'on-surface-secondary': '#475467',
+        'on-surface-tertiary': '#667085',
+        'outline': '#E4E7EC',
+        'outline-strong': '#D0D5DD',
+        'neutral-50': '#F9FAFB',
+        'neutral-100': '#F2F4F7',
+        'neutral-200': '#E4E7EC',
+        'neutral-300': '#D0D5DD',
+        'neutral-500': '#667085',
+        'neutral-600': '#475467',
+        'neutral-700': '#344054',
+        'neutral-900': '#101828',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="w-[72px] shrink-0 bg-surface border-r border-outline min-h-[1024px] flex flex-col items-center justify-between py-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-6 w-full">
+        <a href="../dashboard/Dashboard.html" aria-label="Ledgerly Home" class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 4v16h10"></path>
+            <path d="M12 4v11h5"></path>
+          </svg>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col items-center gap-1.5 w-full px-1.5">
+          <a href="../dashboard/Dashboard.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+          <a href="../customers/Customers.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Clients</span>
+          </a>
+          <a href="../deals-pipeline/DealsPipeline.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Deals</span>
+          </a>
+          <a href="../notes-activity/NotesActivity.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Activity</span>
+          </a>
+          <a href="../invoices/Invoices.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Invoices</span>
+          </a>
+          <a href="../quotes/Quotes.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">request_quote</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Quotes</span>
+          </a>
+          <a href="../reports/Reports.html" aria-current="page" class="w-full py-2 rounded bg-primary-soft text-on-primary-soft flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="w-full px-1.5">
+        <a href="../settings/Settings.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="h-16 bg-surface border-b border-outline px-6 flex items-center justify-between gap-4 shrink-0">
+        <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-80">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-tertiary absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search customers, deals, invoices..." aria-label="Global search" class="w-full pl-9 pr-3 py-2 rounded bg-surface-subtle border border-outline text-body-md text-on-surface placeholder:text-on-surface-tertiary focus:bg-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+        </label>
+
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-secondary hover:bg-surface-muted hover:text-on-surface">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            </button>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-danger"></span>
+          </div>
+          <div class="h-6 w-px bg-outline" aria-hidden="true"></div>
+          <div class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOxVcbG9GXcpYH3XzLc6qfSm7ea8aFrZUhIYz2GeerSZwjcaumKAmiEruli2T8MQzIMboKDAhqwLjmwDVHHbQQRTQUPZwG-ae_bQ0d8cd_uNB8-3nBni-3HVET6iha49o9DCwxsmO79_VSjFus5ilpdy-NmHQ0CfdAPkY8Fz4GbCdS3-UUo_yaLzty0i39lIJetiseVY3P-OauepR271eTpUgYC6HboywkDQa8cSF-WOYng_-f" alt="Sophie Bennett" class="w-8 h-8 rounded-full object-cover border border-outline">
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Sophie Bennett</span>
+              <span data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Harbourside Studio</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-6 max-w-[1368px] w-full mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Reports</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-secondary">Financial year Q2 (Oct – Dec 2026) · AUD incl. GST</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface border border-outline-strong text-label-lg font-label text-on-surface hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Export CSV report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Top 2 Metric Cards: Deal Conversion Rate & Invoice Collection Time -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <article class="bg-surface border border-outline rounded p-6 flex flex-col gap-4 h-full">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Deal conversion rate</h2>
+                <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Qualified leads won in the last 90 days</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm tabular-nums">+4.2%</span>
+            </header>
+            <div class="flex items-baseline gap-3">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">38.5%</span>
+              <span data-design-text-token="body-md" class="text-body-md text-on-surface-secondary">15 of 39 deals won</span>
+            </div>
+            <svg viewBox="0 0 420 72" class="w-full h-16" role="img" aria-label="Deal conversion trend line">
+              <polyline fill="none" stroke="#1F6FEB" stroke-width="2" points="8,54 78,48 148,50 218,36 288,30 358,22 412,16"></polyline>
+              <circle cx="412" cy="16" r="3.5" fill="#1F6FEB"></circle>
+            </svg>
+          </article>
+
+          <article class="bg-surface border border-outline rounded p-6 flex flex-col gap-4 h-full">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Invoice collection time</h2>
+                <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Average days from issue to payment</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm tabular-nums">-2.4 days</span>
+            </header>
+            <div class="flex items-baseline gap-3">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">9.2 days</span>
+              <span data-design-text-token="body-md" class="text-body-md text-on-surface-secondary">vs 14-day payment terms</span>
+            </div>
+            <svg viewBox="0 0 420 72" class="w-full h-16" role="img" aria-label="Invoice collection time trend line">
+              <polyline fill="none" stroke="#12B76A" stroke-width="2" points="8,20 78,26 148,24 218,34 288,42 358,48 412,52"></polyline>
+              <circle cx="412" cy="52" r="3.5" fill="#12B76A"></circle>
+            </svg>
+          </article>
+        </section>
+
+        <!-- Bottom Row: Revenue by Customer + Ageing Report -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Revenue by Customer -->
+          <article class="lg:col-span-6 bg-surface border border-outline rounded p-6 flex flex-col gap-4 h-full">
+            <header>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Revenue by customer</h2>
+              <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Top accounts by collected revenue (YTD)</p>
+            </header>
+
+            <div class="flex flex-col gap-4 pt-2">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-on-surface font-medium">Harbourview Logistics Pty Ltd</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums">$84,150.00</span>
+                </div>
+                <div class="w-full h-2 bg-surface-muted rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 100%"></div></div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-on-surface font-medium">Adelaide Solar Works</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums">$54,300.00</span>
+                </div>
+                <div class="w-full h-2 bg-surface-muted rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 65%"></div></div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-on-surface font-medium">Southern Cross Coffee Roasters</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums">$48,620.00</span>
+                </div>
+                <div class="w-full h-2 bg-surface-muted rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 58%"></div></div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-on-surface font-medium">Bayside Architecture</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums">$36,900.00</span>
+                </div>
+                <div class="w-full h-2 bg-surface-muted rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 44%"></div></div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-on-surface font-medium">Yarra Valley Botanics</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums">$22,400.00</span>
+                </div>
+                <div class="w-full h-2 bg-surface-muted rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 27%"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ageing Report (0-30 / 31-60 / 61-90 / 90+) -->
+          <article class="lg:col-span-6 bg-surface border border-outline rounded p-6 flex flex-col gap-4 h-full">
+            <header>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Accounts receivable ageing</h2>
+              <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Unpaid balances grouped by days past due</p>
+            </header>
+
+            <div class="border border-outline rounded overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-outline">
+                  <tr class="h-10">
+                    <th class="px-4 py-2 font-label text-label-sm text-on-surface-secondary">Ageing bucket</th>
+                    <th class="px-4 py-2 font-label text-label-sm text-on-surface-secondary text-right">Invoices</th>
+                    <th class="px-4 py-2 font-label text-label-sm text-on-surface-secondary text-right">Balance (AUD)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr class="h-10">
+                    <td class="px-4 py-2 text-body-md text-on-surface">Current (0–30 days)</td>
+                    <td class="px-4 py-2 text-body-md text-on-surface-secondary text-right tabular-nums">4</td>
+                    <td class="px-4 py-2 font-title text-title-md text-on-surface text-right tabular-nums">$11,990.00</td>
+                  </tr>
+                  <tr class="h-10">
+                    <td class="px-4 py-2 text-body-md text-on-warning-soft">31–60 days</td>
+                    <td class="px-4 py-2 text-body-md text-on-surface-secondary text-right tabular-nums">2</td>
+                    <td class="px-4 py-2 font-title text-title-md text-on-warning-soft text-right tabular-nums">$9,900.00</td>
+                  </tr>
+                  <tr class="h-10">
+                    <td class="px-4 py-2 text-body-md text-on-surface-secondary">61–90 days</td>
+                    <td class="px-4 py-2 text-body-md text-on-surface-secondary text-right tabular-nums">0</td>
+                    <td class="px-4 py-2 font-title text-title-md text-on-surface-secondary text-right tabular-nums">$0.00</td>
+                  </tr>
+                  <tr class="h-10">
+                    <td class="px-4 py-2 text-body-md text-on-surface-secondary">90+ days</td>
+                    <td class="px-4 py-2 text-body-md text-on-surface-secondary text-right tabular-nums">0</td>
+                    <td class="px-4 py-2 font-title text-title-md text-on-surface-secondary text-right tabular-nums">$0.00</td>
+                  </tr>
+                </tbody>
+                <tfoot class="bg-surface-subtle border-t border-outline">
+                  <tr class="h-10">
+                    <td class="px-4 py-2 font-title text-title-md text-on-surface">Total receivable</td>
+                    <td class="px-4 py-2 font-title text-title-md text-on-surface text-right tabular-nums">6</td>
+                    <td class="px-4 py-2 font-title text-title-md text-on-surface text-right tabular-nums">$21,890.00</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

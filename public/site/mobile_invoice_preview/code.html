@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile — Invoice Preview — Ledgerly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6FEB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EFF6FF',
+        'on-primary-soft': '#175CD3',
+        'accent': '#12B76A',
+        'on-accent': '#373737',
+        'accent-soft': '#ECFDF3',
+        'on-accent-soft': '#027A48',
+        'warning': '#F79009',
+        'on-warning': '#101828',
+        'warning-soft': '#FFFAEB',
+        'on-warning-soft': '#B54708',
+        'danger': '#F04438',
+        'on-danger': '#101828',
+        'danger-soft': '#FEF3F2',
+        'on-danger-soft': '#B42318',
+        'background': '#F5F7FA',
+        'on-background': '#101828',
+        'surface': '#FFFFFF',
+        'on-surface': '#101828',
+        'surface-subtle': '#F9FAFB',
+        'on-surface-subtle': '#475467',
+        'surface-muted': '#F2F4F7',
+        'on-surface-muted': '#344054',
+        'on-surface-secondary': '#475467',
+        'on-surface-tertiary': '#667085',
+        'outline': '#E4E7EC',
+        'outline-strong': '#D0D5DD',
+        'neutral-50': '#F9FAFB',
+        'neutral-100': '#F2F4F7',
+        'neutral-200': '#E4E7EC',
+        'neutral-300': '#D0D5DD',
+        'neutral-500': '#667085',
+        'neutral-600': '#475467',
+        'neutral-700': '#344054',
+        'neutral-900': '#101828',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-background max-w-[390px] mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Contextual Header -->
+    <header class="h-14 bg-surface border-b border-outline px-4 flex items-center justify-between shrink-0 sticky top-0 z-10">
+      <div class="flex items-center gap-2">
+        <a href="../mobile-dashboard/MobileDashboard.html" aria-label="Back to dashboard" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">INV-2048</span>
+      </div>
+      <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">Sent</span>
+    </header>
+
+    <main class="flex-1 p-4 pb-24 flex flex-col gap-4">
+      <!-- Invoice Document Card -->
+      <article class="bg-surface border border-outline rounded p-5 flex flex-col gap-5">
+        <div class="flex items-start justify-between pb-4 border-b border-outline">
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary">TAX INVOICE</p>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-0.5">Harbourside Studio</h1>
+            <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">ABN 48 612 904 318</p>
+          </div>
+          <div class="text-right">
+            <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary tabular-nums">Issued 02 Dec</p>
+            <p data-design-text-token="caption" class="text-caption text-on-surface-secondary tabular-nums">Due 16 Dec 2026</p>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Billed to</p>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface mt-0.5">Southern Cross Coffee Roasters</p>
+          <p data-design-text-token="caption" class="text-caption text-on-surface-secondary">Claire Nguyen · Melbourne VIC</p>
+        </div>
+
+        <div class="border-t border-b border-outline py-3 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2 text-body-md">
+            <div>
+              <p class="text-on-surface font-medium">Monthly UX &amp; Product Retainer</p>
+              <p class="text-caption text-on-surface-tertiary tabular-nums">1 × $3,200.00 + GST</p>
+            </div>
+            <span class="font-title text-title-md text-on-surface tabular-nums">$3,520.00</span>
+          </div>
+
+          <div class="flex items-start justify-between gap-2 text-body-md">
+            <div>
+              <p class="text-on-surface font-medium">Wholesale Portal QA &amp; Staging</p>
+              <p class="text-caption text-on-surface-tertiary tabular-nums">8 × $150.00 + GST</p>
+            </div>
+            <span class="font-title text-title-md text-on-surface tabular-nums">$1,320.00</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-body-md text-on-surface-secondary">
+            <span>Subtotal</span>
+            <span class="tabular-nums">$4,400.00</span>
+          </div>
+          <div class="flex justify-between text-body-md text-on-surface-secondary">
+            <span>GST (10%)</span>
+            <span class="tabular-nums">$440.00</span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-outline font-headline text-headline-md text-on-surface">
+            <span>Balance due (AUD)</span>
+            <span class="tabular-nums">$4,840.00</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col gap-2.5">
+        <button type="button" class="w-full py-2.5 rounded bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+          <span>Share payment link</span>
+        </button>
+        <button type="button" class="w-full py-2.5 rounded bg-surface border border-outline-strong text-on-surface font-label text-label-lg flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+          <span>Download PDF</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav aria-label="Mobile navigation" class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto h-16 bg-surface border-t border-outline px-4 flex items-center justify-around z-10">
+      <a href="../mobile-dashboard/MobileDashboard.html" class="flex flex-col items-center gap-0.5 text-on-surface-secondary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../mobile-customer-detail/MobileCustomerDetail.html" class="flex flex-col items-center gap-0.5 text-on-surface-secondary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Clients</span>
+      </a>
+      <a href="../mobile-invoice-preview/MobileInvoicePreview.html" aria-current="page" class="flex flex-col items-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Invoices</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

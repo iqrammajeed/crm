@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM — Customers — Ledgerly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6FEB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EFF6FF',
+        'on-primary-soft': '#175CD3',
+        'accent': '#12B76A',
+        'on-accent': '#373737',
+        'accent-soft': '#ECFDF3',
+        'on-accent-soft': '#027A48',
+        'warning': '#F79009',
+        'on-warning': '#101828',
+        'warning-soft': '#FFFAEB',
+        'on-warning-soft': '#B54708',
+        'danger': '#F04438',
+        'on-danger': '#101828',
+        'danger-soft': '#FEF3F2',
+        'on-danger-soft': '#B42318',
+        'background': '#F5F7FA',
+        'on-background': '#101828',
+        'surface': '#FFFFFF',
+        'on-surface': '#101828',
+        'surface-subtle': '#F9FAFB',
+        'on-surface-subtle': '#475467',
+        'surface-muted': '#F2F4F7',
+        'on-surface-muted': '#344054',
+        'on-surface-secondary': '#475467',
+        'on-surface-tertiary': '#667085',
+        'outline': '#E4E7EC',
+        'outline-strong': '#D0D5DD',
+        'neutral-50': '#F9FAFB',
+        'neutral-100': '#F2F4F7',
+        'neutral-200': '#E4E7EC',
+        'neutral-300': '#D0D5DD',
+        'neutral-500': '#667085',
+        'neutral-600': '#475467',
+        'neutral-700': '#344054',
+        'neutral-900': '#101828',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="w-[72px] shrink-0 bg-surface border-r border-outline min-h-[1024px] flex flex-col items-center justify-between py-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-6 w-full">
+        <a href="../dashboard/Dashboard.html" aria-label="Ledgerly Home" class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 4v16h10"></path>
+            <path d="M12 4v11h5"></path>
+          </svg>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col items-center gap-1.5 w-full px-1.5">
+          <a href="../dashboard/Dashboard.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+          <a href="../customers/Customers.html" aria-current="page" class="w-full py-2 rounded bg-primary-soft text-on-primary-soft flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Clients</span>
+          </a>
+          <a href="../deals-pipeline/DealsPipeline.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Deals</span>
+          </a>
+          <a href="../notes-activity/NotesActivity.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Activity</span>
+          </a>
+          <a href="../invoices/Invoices.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Invoices</span>
+          </a>
+          <a href="../quotes/Quotes.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">request_quote</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Quotes</span>
+          </a>
+          <a href="../reports/Reports.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="w-full px-1.5">
+        <a href="../settings/Settings.html" class="w-full py-2 rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface flex flex-col items-center gap-1 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="h-16 bg-surface border-b border-outline px-6 flex items-center justify-between gap-4 shrink-0">
+        <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-80">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-tertiary absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search customers, deals, invoices..." aria-label="Global search" class="w-full pl-9 pr-3 py-2 rounded bg-surface-subtle border border-outline text-body-md text-on-surface placeholder:text-on-surface-tertiary focus:bg-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change">
+        </label>
+
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-secondary hover:bg-surface-muted hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            </button>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-danger"></span>
+          </div>
+
+          <div class="h-6 w-px bg-outline" aria-hidden="true"></div>
+
+          <div class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOxVcbG9GXcpYH3XzLc6qfSm7ea8aFrZUhIYz2GeerSZwjcaumKAmiEruli2T8MQzIMboKDAhqwLjmwDVHHbQQRTQUPZwG-ae_bQ0d8cd_uNB8-3nBni-3HVET6iha49o9DCwxsmO79_VSjFus5ilpdy-NmHQ0CfdAPkY8Fz4GbCdS3-UUo_yaLzty0i39lIJetiseVY3P-OauepR271eTpUgYC6HboywkDQa8cSF-WOYng_-f" alt="Sophie Bennett" class="w-8 h-8 rounded-full object-cover border border-outline">
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Sophie Bennett</span>
+              <span data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Harbourside Studio</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-6 max-w-[1368px] w-full mx-auto">
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Customers</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-secondary">6 active business accounts · $266,220.00 combined lifetime value</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface text-on-surface border border-outline-strong hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Export CSV</span>
+            </button>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-primary-soft transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">New customer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <section class="bg-surface border border-outline rounded p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="relative flex items-center w-72">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-tertiary absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Filter by company or contact..." aria-label="Filter customers" class="w-full pl-9 pr-3 py-1.5 rounded bg-surface-subtle border border-outline text-body-md text-on-surface placeholder:text-on-surface-tertiary focus:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            </label>
+            <select aria-label="Filter by status" class="px-3 py-1.5 rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+              <option>All statuses</option>
+              <option>Active</option>
+              <option>At risk</option>
+              <option>Onboarding</option>
+            </select>
+            <select aria-label="Filter by state" class="px-3 py-1.5 rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+              <option>All states (AU)</option>
+              <option>NSW</option>
+              <option>VIC</option>
+              <option>QLD</option>
+              <option>WA</option>
+              <option>SA</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-2 text-caption text-on-surface-tertiary">
+            <span data-design-text-token="caption">Showing 6 of 6 customers</span>
+          </div>
+        </section>
+
+        <!-- Customers Table -->
+        <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-surface border border-outline rounded overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-subtle border-b border-outline">
+              <tr class="h-10">
+                <th scope="col" class="w-10 px-4 py-2">
+                  <input type="checkbox" aria-label="Select all customers" class="rounded-sm border-outline-strong text-primary focus:ring-primary">
+                </th>
+                <th scope="col" class="px-4 py-2 font-label text-label-sm text-on-surface-secondary">
+                  <span data-design-text-token="label-sm">Company</span>
+                </th>
+                <th scope="col" class="px-4 py-2 font-label text-label-sm text-on-surface-secondary">
+                  <span data-design-text-token="label-sm">Primary contact</span>
+                </th>
+                <th scope="col" class="px-4 py-2 font-label text-label-sm text-on-surface-secondary">
+                  <span data-design-text-token="label-sm">Owner</span>
+                </th>
+                <th scope="col" class="px-4 py-2 font-label text-label-sm text-on-surface-secondary text-right">
+                  <span data-design-text-token="label-sm">Open deals</span>
+                </th>
+                <th scope="col" class="px-4 py-2 font-label text-label-sm text-on-surface-secondary text-right">
+                  <span data-design-text-token="label-sm">Lifetime value</span>
+                </th>
+                <th scope="col" class="px-4 py-2 font-label text-label-sm text-on-surface-secondary">
+                  <span data-design-text-token="label-sm">Status</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline">
+              <tr class="h-10 hover:bg-surface-subtle transition-colors duration-state-change">
+                <td class="w-10 px-4 py-2.5"><input type="checkbox" aria-label="Select Southern Cross Coffee Roasters" class="rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                <td class="px-4 py-2.5">
+                  <a href="../customer-detail/CustomerDetail.html" class="flex items-center gap-3 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxtic8PtwZDJrF15QYt0qkPvQ0Kd_Imb8jVQM59g_VmfFai6GEJqJ0hG3Q2XgGWXFiO78gWDkJxmwHJaStPmvjA_C_KpB9feRHvznR-WcJynhGu3sNV2vawm3FJQrS1NgJ0ruGF1FnIML7bf6L-65xGk_2qGFaBxysue5a37uP3kkKpeqt3qwLVkydVIAX__MpdxTcNIj1Vd-1K0CpFJu0HWiJlyUFqqJad93Fs3GaSTNmEAY9pLn4" alt="Claire Nguyen" class="w-7 h-7 rounded-full object-cover border border-outline shrink-0">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary">Southern Cross Coffee Roasters</p>
+                      <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Melbourne, VIC</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="px-4 py-2.5">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface">Claire Nguyen</p>
+                  <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">claire@southerncrossroasters.com.au</p>
+                </td>
+                <td class="px-4 py-2.5">
+                  <div class="flex items-center gap-2">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOxVcbG9GXcpYH3XzLc6qfSm7ea8aFrZUhIYz2GeerSZwjcaumKAmiEruli2T8MQzIMboKDAhqwLjmwDVHHbQQRTQUPZwG-ae_bQ0d8cd_uNB8-3nBni-3HVET6iha49o9DCwxsmO79_VSjFus5ilpdy-NmHQ0CfdAPkY8Fz4GbCdS3-UUo_yaLzty0i39lIJetiseVY3P-OauepR271eTpUgYC6HboywkDQa8cSF-WOYng_-f" alt="Sophie Bennett" class="w-6 h-6 rounded-full object-cover border border-outline">
+                    <span data-design-text-token="body-md" class="text-body-md text-on-surface-secondary">Sophie B.</span>
+                  </div>
+                </td>
+                <td class="px-4 py-2.5 text-right tabular-nums text-body-md text-on-surface">$24,000.00</td>
+                <td class="px-4 py-2.5 text-right tabular-nums font-title text-title-md text-on-surface">$48,620.00</td>
+                <td class="px-4 py-2.5">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent-soft">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="h-10 hover:bg-surface-subtle transition-colors duration-state-change">
+                <td class="w-10 px-4 py-2.5"><input type="checkbox" aria-label="Select Harbourview Logistics Pty Ltd" class="rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                <td class="px-4 py-2.5">
+                  <a href="../customer-detail/CustomerDetail.html" class="flex items-center gap-3 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_Q8gNJddYS02Crx610Zlk5_TuR_jH34D1_Bc-kFvYB5BEq6HG8LSADKTszn_XiE4ktzesqjn9mlZW7LNtNUUy5naALEerP-Bxd5l4BFcnPEhplEQjrdIhQqEJkX2lmu3U1wb7Pyq_kbGv99wmm8JuASNRpQstDBnjnGnq6NHCKt-B3DkSZltbEoQmS5HjOfWqqjKRWSr8M-c9-6vxPTwFPvQAhY5tApx3IE-02WvxCOmelQUk" alt="Liam Gallagher" class="w-7 h-7 rounded-full object-cover border border-outline shrink-0">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary">Harbourview Logistics Pty Ltd</p>
+                      <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Sydney, NSW</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="px-4 py-2.5">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface">Liam Gallagher</p>
+                  <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">liam@harbourviewlogistics.com.au</p>
+                </td>
+                <td class="px-4 py-2.5">
+                  <div class="flex items-center gap-2">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkLQBTqpLYzybgaw-ZN6ndl_0BYFoVKfdBVv8mLBf_Jp-32a69XOWub7QlhWG5CDrixGyacn1PPN3LBzt-Uv8eDz9FBAsrrRqcWWaZ6-_1P-dlZQwFxZwqz8KVNGpXdAHTIta-1vqdkVp1akJWokmhZ3XefuNhyZ7lcXr9y4RqgvAttA-r6XxyccSgO3Utf53WYe1StTCPd0AwsEwvIUtFbGkaHq64FWbe3tQEJtYU9rQobtC9HNY4" alt="Hannah Reid" class="w-6 h-6 rounded-full object-cover border border-outline">
+                    <span data-design-text-token="body-md" class="text-body-md text-on-surface-secondary">Hannah R.</span>
+                  </div>
+                </td>
+                <td class="px-4 py-2.5 text-right tabular-nums text-body-md text-on-surface">$42,500.00</td>
+                <td class="px-4 py-2.5 text-right tabular-nums font-title text-title-md text-on-surface">$84,150.00</td>
+                <td class="px-4 py-2.5">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent-soft">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="h-10 hover:bg-surface-subtle transition-colors duration-state-change">
+                <td class="w-10 px-4 py-2.5"><input type="checkbox" aria-label="Select Bayside Architecture" class="rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                <td class="px-4 py-2.5">
+                  <a href="../customer-detail/CustomerDetail.html" class="flex items-center gap-3 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYUjaJrzM7-QvenmDnZBeEOCPvCrYYOullVgr0NMgorsLeLJw5JyVG7n-k4jWQkCGibgtKSDoE6Z96exYE6hKKek6FV3e1GX5nVMF5e1XJ-5S4wzvqZMGFB8sk7ye_8u2WjjI_qaNysYwVH1m8CyTDOIQaB6j5lIyZ-yGshxOr8CNAuAex29obUKSfPT3C1Xf1tdwBVgG5ixvSpXwsg7lsb7I_fEZlSgsBXblcFHKoqh_UIK7lBw" alt="Priya Sharma" class="w-7 h-7 rounded-full object-cover border border-outline shrink-0">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary">Bayside Architecture</p>
+                      <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Brisbane, QLD</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="px-4 py-2.5">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface">Priya Sharma</p>
+                  <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">priya@baysidearch.com.au</p>
+                </td>
+                <td class="px-4 py-2.5">
+                  <div class="flex items-center gap-2">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOxVcbG9GXcpYH3XzLc6qfSm7ea8aFrZUhIYz2GeerSZwjcaumKAmiEruli2T8MQzIMboKDAhqwLjmwDVHHbQQRTQUPZwG-ae_bQ0d8cd_uNB8-3nBni-3HVET6iha49o9DCwxsmO79_VSjFus5ilpdy-NmHQ0CfdAPkY8Fz4GbCdS3-UUo_yaLzty0i39lIJetiseVY3P-OauepR271eTpUgYC6HboywkDQa8cSF-WOYng_-f" alt="Sophie Bennett" class="w-6 h-6 rounded-full object-cover border border-outline">
+                    <span data-design-text-token="body-md" class="text-body-md text-on-surface-secondary">Sophie B.</span>
+                  </div>
+                </td>
+                <td class="px-4 py-2.5 text-right tabular-nums text-body-md text-on-surface">$18,000.00</td>
+                <td class="px-4 py-2.5 text-right tabular-nums font-title text-title-md text-on-surface">$36,900.00</td>
+                <td class="px-4 py-2.5">
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-danger-soft text-on-danger-soft">
+                    <span class="w-1.5 h-1.5 rounded-full bg-danger" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">At risk</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="h-10 hover:bg-surface-subtle transition-colors duration-state-change">
+                <td class="w-10 px-4 py-2.5"><input type="checkbox" aria-label="Select Yarra Valley Botanics" class="rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                <td class="px-4 py-2.5">
+                  <a href="../customer-detail/CustomerDetail.html" class="flex items-center gap-3 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZU5WkxtUYKP5nrMm7lxdEQBrHXyGoaXAZM67KSmnB8AFX7SvM6TRCiJTDV-l5mYkJwJYQqiCjWrG6I4GaACvV2lpfIgJRWSqyB1Ps7PfqqlEOiepGHzRSzZj6BUQAqqyFpXLpFJJ4oEW7MQ-WC7mBh1R-01dyamBGBqXKOQVT3BsKG8Ie7KKW8kMQzOk46egVSatIqtIlNtRCXzOl3UMnQD3gGAaPRXPzPCJDs5X1Axet0cHnGDah" alt="Marcus Chen" class="w-7 h-7 rounded-full object-cover border border-outline shrink-0">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary">Yarra Valley Botanics</p>
+                      <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Yarra Glen, VIC</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="px-4 py-2.5">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface">Marcus Chen</p>
+                  <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">marcus@yarrabotanics.com.au</p>
+                </td>
+                <td class="px-4 py-2.5">
+                  <div class="flex items-center gap-2">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkLQBTqpLYzybgaw-ZN6ndl_0BYFoVKfdBVv8mLBf_Jp-32a69XOWub7QlhWG5CDrixGyacn1PPN3LBzt-Uv8eDz9FBAsrrRqcWWaZ6-_1P-dlZQwFxZwqz8KVNGpXdAHTIta-1vqdkVp1akJWokmhZ3XefuNhyZ7lcXr9y4RqgvAttA-r6XxyccSgO3Utf53WYe1StTCPd0AwsEwvIUtFbGkaHq64FWbe3tQEJtYU9rQobtC9HNY4" alt="Hannah Reid" class="w-6 h-6 rounded-full object-cover border border-outline">
+                    <span data-design-text-token="body-md" class="text-body-md text-on-surface-secondary">Hannah R.</span>
+                  </div>
+                </td>
+                <td class="px-4 py-2.5 text-right tabular-nums text-body-md text-on-surface">$12,200.00</td>
+                <td class="px-4 py-2.5 text-right tabular-nums font-title text-title-md text-on-surface">$22,400.00</td>
+                <td class="px-4 py-2.5">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent-soft">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="h-10 hover:bg-surface-subtle transition-colors duration-state-change">
+                <td class="w-10 px-4 py-2.5"><input type="checkbox" aria-label="Select Fremantle Marine Supply" class="rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                <td class="px-4 py-2.5">
+                  <a href="../customer-detail/CustomerDetail.html" class="flex items-center gap-3 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkLQBTqpLYzybgaw-ZN6ndl_0BYFoVKfdBVv8mLBf_Jp-32a69XOWub7QlhWG5CDrixGyacn1PPN3LBzt-Uv8eDz9FBAsrrRqcWWaZ6-_1P-dlZQwFxZwqz8KVNGpXdAHTIta-1vqdkVp1akJWokmhZ3XefuNhyZ7lcXr9y4RqgvAttA-r6XxyccSgO3Utf53WYe1StTCPd0AwsEwvIUtFbGkaHq64FWbe3tQEJtYU9rQobtC9HNY4" alt="Hannah Brooks" class="w-7 h-7 rounded-full object-cover border border-outline shrink-0">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary">Fremantle Marine Supply</p>
+                      <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Fremantle, WA</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="px-4 py-2.5">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface">Hannah Brooks</p>
+                  <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">accounts@fremantlemarine.com.au</p>
+                </td>
+                <td class="px-4 py-2.5">
+                  <div class="flex items-center gap-2">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOxVcbG9GXcpYH3XzLc6qfSm7ea8aFrZUhIYz2GeerSZwjcaumKAmiEruli2T8MQzIMboKDAhqwLjmwDVHHbQQRTQUPZwG-ae_bQ0d8cd_uNB8-3nBni-3HVET6iha49o9DCwxsmO79_VSjFus5ilpdy-NmHQ0CfdAPkY8Fz4GbCdS3-UUo_yaLzty0i39lIJetiseVY3P-OauepR271eTpUgYC6HboywkDQa8cSF-WOYng_-f" alt="Sophie Bennett" class="w-6 h-6 rounded-full object-cover border border-outline">
+                    <span data-design-text-token="body-md" class="text-body-md text-on-surface-secondary">Sophie B.</span>
+                  </div>
+                </td>
+                <td class="px-4 py-2.5 text-right tabular-nums text-body-md text-on-surface">$19,500.00</td>
+                <td class="px-4 py-2.5 text-right tabular-nums font-title text-title-md text-on-surface">$19,850.00</td>
+                <td class="px-4 py-2.5">
+                  <span data-component-id="badge-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Onboarding</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="h-10 hover:bg-surface-subtle transition-colors duration-state-change">
+                <td class="w-10 px-4 py-2.5"><input type="checkbox" aria-label="Select Adelaide Solar Works" class="rounded-sm border-outline-strong text-primary focus:ring-primary"></td>
+                <td class="px-4 py-2.5">
+                  <a href="../customer-detail/CustomerDetail.html" class="flex items-center gap-3 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxtic8PtwZDJrF15QYt0qkPvQ0Kd_Imb8jVQM59g_VmfFai6GEJqJ0hG3Q2XgGWXFiO78gWDkJxmwHJaStPmvjA_C_KpB9feRHvznR-WcJynhGu3sNV2vawm3FJQrS1NgJ0ruGF1FnIML7bf6L-65xGk_2qGFaBxysue5a37uP3kkKpeqt3qwLVkydVIAX__MpdxTcNIj1Vd-1K0CpFJu0HWiJlyUFqqJad93Fs3GaSTNmEAY9pLn4" alt="Tessa Reid" class="w-7 h-7 rounded-full object-cover border border-outline shrink-0">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary">Adelaide Solar Works</p>
+                      <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">Adelaide, SA</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="px-4 py-2.5">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface">Tessa Reid</p>
+                  <p data-design-text-token="caption" class="text-caption text-on-surface-tertiary">tessa@adelaidesolar.com.au</p>
+                </td>
+                <td class="px-4 py-2.5">
+                  <div class="flex items-center gap-2">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkLQBTqpLYzybgaw-ZN6ndl_0BYFoVKfdBVv8mLBf_Jp-32a69XOWub7QlhWG5CDrixGyacn1PPN3LBzt-Uv8eDz9FBAsrrRqcWWaZ6-_1P-dlZQwFxZwqz8KVNGpXdAHTIta-1vqdkVp1akJWokmhZ3XefuNhyZ7lcXr9y4RqgvAttA-r6XxyccSgO3Utf53WYe1StTCPd0AwsEwvIUtFbGkaHq64FWbe3tQEJtYU9rQobtC9HNY4" alt="Hannah Reid" class="w-6 h-6 rounded-full object-cover border border-outline">
+                    <span data-design-text-token="body-md" class="text-body-md text-on-surface-secondary">Hannah R.</span>
+                  </div>
+                </td>
+                <td class="px-4 py-2.5 text-right tabular-nums text-body-md text-on-surface">$32,000.00</td>
+                <td class="px-4 py-2.5 text-right tabular-nums font-title text-title-md text-on-surface">$54,300.00</td>
+                <td class="px-4 py-2.5">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent-soft">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
