@@ -193,8 +193,8 @@ export default function CustomersPage() {
                 Export CSV
               </span>
             </button>
-            <button
-              type="button"
+            <Link
+              href="/customers/create"
               className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-on-primary-soft transition-colors duration-150"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -203,7 +203,7 @@ export default function CustomersPage() {
               <span className="font-label text-[14px] leading-[20px] font-medium">
                 New customer
               </span>
-            </button>
+            </Link>
           </div>
         </div>
 
